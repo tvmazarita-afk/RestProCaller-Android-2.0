@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.RestProCaller" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_background</item>
+    </style>
+
+    <style name="Theme.RestProCaller.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_splash_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_restpro_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.RestProCaller</item>
+    </style>
+</resources>

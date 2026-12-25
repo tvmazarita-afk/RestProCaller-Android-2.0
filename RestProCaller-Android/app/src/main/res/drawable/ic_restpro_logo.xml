@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- شعار مؤقت نظيف — استبدل هذا الملف بشعار RestPro الرسمي لاحقًا -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,28 h22 c10,0 16,6 16,15 c0,7 -4,12 -10,14 l12,23 h-12 l-10,-21 h-7 v21 h-11 z M47,37 v13 h10 c4,0 6,-2.5 6,-6.5 c0,-4 -2,-6.5 -6,-6.5 z" />
+</vector>

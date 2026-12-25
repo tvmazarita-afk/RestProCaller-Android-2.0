@@ -1,0 +1,8 @@
+<resources>
+    <!-- هوية التطبيق: عدّل هذه القيم فقط عند استبدال الهوية بشعار RestPro الرسمي -->
+    <string name="app_name">RestPro</string>
+    <string name="brand_connected_title">متصل بنظام RestPro</string>
+    <string name="notification_listener_label">استقبال إشعارات التحويلات — RestPro Caller</string>
+    <string name="notification_channel_name">حالة إرسال البيانات</string>
+    <string name="notification_channel_desc">تنبيهات عند تعذر تسليم المكالمات أو التحويلات المعلقة إلى كمبيوتر المطعم</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- الشبكة المحلية للتواصل مع كمبيوتر RestPro عبر HTTPS/TLS دون اشتراط إنترنت خارجي -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- اكتشاف كمبيوتر RestPro تلقائيًا داخل الشبكة المحلية عبر mDNS/NSD -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- استئناف إرسال المكالمات والتحويلات المعلقة تلقائيًا بعد إعادة تشغيل الهاتف -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- اختياري على Android 13+ لإشعار الموظف عند تعذر تسليم الأحداث أو وجود صلاحية ناقصة -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      ملاحظة هامة حول الصلاحيات المحذوفة عمدًا:
+      لا يطلب التطبيق ROLE_DIALER ولا InCallService ولا READ_CONTACTS ولا READ_CALL_LOG
+      ولا ANSWER_PHONE_CALLS ولا CALL_PHONE ولا READ_SMS.
+      - التقاط المكالمات يتم حصريًا عبر CallScreeningService (بدور ROLE_CALL_SCREENING).
+      - التقاط إشعارات التحويلات يتم حصريًا عبر NotificationListenerService بموافقة المستخدم.
+    -->
+
+    <application
+        android:name=".RestProCallerApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RestProCaller.Splash"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          خدمة Android الأصلية لتصفية المكالمات الواردة.
+          الدور: قراءة رقم المتصل فقط وحفظه محليًا وإرساله إلى RestPro.
+          لا ترد على المكالمة، ولا ترفضها، ولا تنهيها، ولا تتدخل فيها.
+        -->
+        <service
+            android:name=".service.RestProCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!--
+          خدمة Notification Listener الرسمية لالتقاط إشعارات التحويلات المالية
+          (Vodafone Cash وInstaPay وأي تطبيقات تُضاف مستقبلًا).
+          لا تقرأ أو تحفظ أو تعدّل أي إشعارات أخرى خارج المصادر المحددة.
+        -->
+        <service
+            android:name=".service.RestProTransferNotificationService"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- إعادة جدولة طابور المكالمات والتحويلات غير المؤكدة بعد إعادة تشغيل الهاتف -->
+        <receiver
+            android:name=".service.BootCompletedReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,9 @@
+<resources>
+    <!-- ألوان الهوية البصرية المؤقتة — غيّرها من هنا أو من BrandConfig.kt لاستبدال الهوية بسهولة -->
+    <color name="brand_primary">#0F766E</color>
+    <color name="brand_primary_dark">#115E59</color>
+    <color name="brand_background">#F6F8FA</color>
+    <color name="brand_surface">#FFFFFF</color>
+    <color name="brand_ink">#0F172A</color>
+    <color name="brand_splash_bg">#0F766E</color>
+</resources>
